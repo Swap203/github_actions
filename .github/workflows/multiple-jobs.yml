@@ -1,0 +1,37 @@
+name: multiple-jobs
+on: 
+    workflow_dispatch:
+jobs:
+    validate-html-file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repo Code
+              uses: actions/checkout@v4
+
+            - name: Validate html file
+              run: test -f index.html
+
+
+    validate-script-file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repo Code
+              uses: actions/checkout@v4
+
+            - name: Validate script file
+              run: test -f script.js
+
+    validate-code-file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repo Code
+              uses: actions/checkout@v4
+
+            - name: Validate js code file
+              run: node --check script.js
+
+            - name: Validate html code file
+              run: npx htmlhint idnex.html
